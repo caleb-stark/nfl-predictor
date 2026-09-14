@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weekly NFL Predictions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <h1>Weekly Slate</h1>
+    <p class="subhead">Team strength, scoring margin, offense, defense, schedule difficulty, recent form, and head-to-head history weighed into every call.</p>
+  </div>
+  <form class="week-control" id="week-form">
+    <label for="week-input">Week</label>
+    <input id="week-input" type="number" min="1" max="22" placeholder="Current">
+    <label for="year-input">Season</label>
+    <input id="year-input" type="number" min="2000" max="2100" placeholder="Current">
+    <button type="submit">Load</button>
+  </form>
+</header>
+<main id="content">
+  <p class="status" id="status">Loading this week's slate&hellip;</p>
+  <div id="games"></div>
+  <section class="backtest-panel">
+    <div class="backtest-heading">
+      <div>
+        <p class="eyebrow">Model check</p>
+        <h2>Backtest</h2>
+        <p>Replay a completed season without letting the model see future results.</p>
+      </div>
+      <form id="backtest-form" class="backtest-form">
+        <label for="backtest-year">Season</label>
+        <input id="backtest-year" type="number" min="2000" max="2100" value="2025">
+        <button type="submit">Run Backtest</button>
+      </form>
+    </div>
+    <div id="backtest-result" class="backtest-result">
+      <p>Run a backtest to see how this model would have performed on a completed season.</p>
+    </div>
+  </section>
+</main>
+<footer>
+  <p>Data: ESPN public endpoints. Predictions are estimates, not guarantees. Historical data and backtest results are cached locally to reduce repeat requests.</p>
+</footer>
+<script src="/static/app.js"></script>
+</body>
+</html>
